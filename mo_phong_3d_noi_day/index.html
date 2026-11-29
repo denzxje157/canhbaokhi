@@ -2219,7 +2219,7 @@
     uint8_t b1 = Wire.read();
     uint16_t rawO2 = ((uint16_t)b0 << 8) | b1;
 
-    float val = (rawO2 > 500) ? (rawO2 / 100.0f) : (rawO2 / 10.0f);
+    float val = rawO2 / 100.0f; // KHÔNG dùng điều kiện > 500 (sửa lỗi dưới 5% O2)
     // Mở toàn bộ dải vật lý hợp lệ của cảm biến (0% - 30%), KHÔNG chặn ở 15%
     if (val >= 0.0f && val <= 30.0f) return val;
   }
@@ -2283,13 +2283,12 @@ float readO2Percent() {
         codeSnippet: `#define PIN_MQ7_CO 32
 
 float readAvgVoltage(int pin, int samples = 16) {
-  long sum = 0;
+  long sumMv = 0;
   for (int i = 0; i < samples; i++) {
-    sum += analogRead(pin);
+    sumMv += analogReadMilliVolts(pin); // Đo mV chuẩn hiệu chỉnh eFuse
     delayMicroseconds(200);
   }
-  float avgRaw = (float)sum / samples;
-  return (avgRaw / 4095.0f) * 3.3f;
+  return (sumMv / (float)samples) / 1000.0f;
 }
 
 float voltageToCO_ppm(float v) {
@@ -2389,10 +2388,10 @@ if (isnan(hum)) hum = -99.0f;`,
         ],
         codeSnippet: `void sendRS485Line(const String& payload) {
   digitalWrite(RS485_DE_RE, HIGH); // Bật chế độ phát TX
-  delayMicroseconds(100);
+  delayMicroseconds(200);
   Serial2.println(payload);
-  Serial2.flush();                 // Đợi gửi xong từng bit cuối
-  delayMicroseconds(100);
+  Serial2.flush();                 // Đợi gửi xong
+  delay(2);                        // Đợi 2ms tránh cụt bit cuối ở 9600bps
   digitalWrite(RS485_DE_RE, LOW);  // Trả về chế độ nhận RX
 }
 // Chuỗi JSON gửi lên mặt đất mỗi 1.2 giây:
