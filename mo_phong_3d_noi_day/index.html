@@ -3332,7 +3332,7 @@ void updateScreenValues() {
       const cCO = (simState.co >= 50.0) ? "#ef4444" : (simState.co >= 25.0 ? "#facc15" : "#4ade80");
       const cCH4 = (simState.ch4 >= 1000) ? "#ef4444" : (simState.ch4 >= 500 ? "#facc15" : "#4ade80");
 
-      if (o2El) { o2El.textContent = simState.o2.toFixed(1) + "%"; o2El.style.color = cO2; }
+      if (o2El) { o2El.textContent = simState.o2Fault ? "ERR!" : (simState.o2.toFixed(1) + "%"); o2El.style.color = cO2; }
       if (coEl) { coEl.textContent = simState.co.toFixed(1); coEl.style.color = cCO; }
       if (ch4El) { ch4El.textContent = Math.round(simState.ch4); ch4El.style.color = cCH4; }
 
@@ -3376,7 +3376,7 @@ void updateScreenValues() {
       const sFsTxt = document.getElementById("scada-fs-text");
       const sFsBar = document.getElementById("scada-fs-bar");
 
-      if (sO2) sO2.textContent = simState.o2.toFixed(1);
+      if (sO2) sO2.textContent = simState.o2Fault ? "ERR" : simState.o2.toFixed(1);
       if (sCo) sCo.textContent = simState.co.toFixed(1);
       if (sCh4) sCh4.textContent = Math.round(simState.ch4);
       if (sVco) sVco.textContent = simState.v_co.toFixed(2);
@@ -3396,6 +3396,8 @@ void updateScreenValues() {
       if (sBan) {
         if (!simState.online) {
           sBan.style.background = "#eab308"; sBan.style.color = "#000"; sBan.textContent = "MAT TIN HIEU GIENG! KIEM TRA CAP RS485";
+        } else if (simState.o2Fault) {
+          sBan.style.background = "#dc2626"; sBan.style.color = "#fff"; sBan.textContent = "LOI CAM BIEN O2! KIEM TRA DAY I2C!";
         } else if (currentAlarmLevel === "roc") {
           sBan.style.background = "#dc2626"; sBan.style.color = "#fff"; sBan.textContent = "NGUY HIEM! KHI TANG DOT NGOT!";
         } else if (currentAlarmLevel === "dang") {
