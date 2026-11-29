@@ -2238,7 +2238,11 @@ float readO2Percent() {
     }
   }
 
-  if (validCount == 0) return lastGoodO2;
+  if (validCount == 0) {
+    o2FailCount++;
+    return (o2FailCount >= 5) ? -1.0f : lastGoodO2; // Báo -1.0 khi mất O2 5 nhịp
+  }
+  o2FailCount = 0;
 
   // Sắp xếp tăng dần để tìm trung vị (Median Filter)
   for (int i = 0; i < validCount - 1; i++) {
@@ -2394,8 +2398,9 @@ if (isnan(hum)) hum = -99.0f;`,
   delay(2);                        // Đợi 2ms tránh cụt bit cuối ở 9600bps
   digitalWrite(RS485_DE_RE, LOW);  // Trả về chế độ nhận RX
 }
-// Chuỗi JSON gửi lên mặt đất mỗi 1.2 giây:
-// {"o2":20.7,"co":0.0,"ch4":0.0,"v_co":0.12,"v_ch4":0.10,"temp":28.4,"hum":78.0}`,
+// Bật WDT 8s + I2C Timeout 50ms & dùng snprintf chống phân mảnh RAM 24/7:
+// esp_task_wdt_init(8, true); Wire.setTimeOut(50);
+// snprintf(jsonBuf, sizeof(jsonBuf), "{\"o2\":%.1f,...}", ...);`,
         why: "TẠI SAO ĐẶT 1 ESP32 DƯỚI GIẾNG MÀ KHÔNG KÉO DÂY CẢM BIẾN LÊN?",
         whyContent: "Thành giếng bê tông/đất ẩm cản sóng Wi-Fi/Bluetooth hoàn toàn, còn nếu kéo dây Analog dài 17m từ cảm biến lên thẳng mặt đất thì sụt áp và nhiễu rất nặng. Đặt 1 ESP32 ngay đáy giếng giúp số hóa & lọc nhiễu ngay tại chỗ (Median Filter O2 + TB 16 mẫu MQ), rồi mới bắn gói JSON qua chuẩn RS485.",
         step1: "Đọc tuần tự O2 (Median 5 mẫu + EMA 60/40, dải 0–30%), MQ-7 (16 mẫu), MQ-9 (16 mẫu) và DHT22 mỗi 1.2 giây.",
@@ -2558,20 +2563,18 @@ Serial2.begin(9600, SERIAL_8N1, RS485_RX, RS485_TX);`,
           { from: "GPIO 25, 26, 27", to: "LED Xanh / Vàng / Đỏ", note: "3 đèn giao thông theo QCVN 34:2018" },
           { from: "GPIO 14", to: "Còi Buzzer Mới", note: "Kêu ngắt quãng chu kỳ 250ms ở Cấp 2" }
         ],
-        codeSnippet: `// Kiểm tra Rate-of-Change (ΔC/Δt) & Chống báo giả >= 2 gói:
-bool rocHit = (data.dCo >= CO_ROC_LIMIT) || (data.dCh4 >= CH4_ROC_LIMIT);
-bool isDanger = (data.o2 < O2_DANGER_LOW || data.o2 > O2_HIGH_LIMIT ||
-                 data.co >= CO_DANGER_PPM || data.ch4 >= CH4_DANGER_PPM || rocHit);
-bool isWarn   = (data.o2 < O2_WARN_LOW || data.co >= CO_WARN_PPM || data.ch4 >= CH4_WARN_PPM);
+        codeSnippet: `// Bảo vệ 30s làm nóng MQ + phát hiện lỗi đứt dây O2 (-1.0f):
+bool o2Fault  = (data.o2 < 0.0f);
+bool o2Danger = o2Fault || (data.o2 < O2_DANGER_LOW || data.o2 > O2_HIGH_LIMIT);
 
-if (isDanger) dangerStreak++; else dangerStreak = 0;
-
-if (dangerStreak >= 2 || rocHit) {
-  data.level = 2; data.rocWarn = rocHit; // ĐỎ + CÒI MỚI (GPIO 14)
-} else if (isWarn) {
-  data.level = 1; // VÀNG (GPIO 26)
+if (millis() < WARMUP_MS) {
+  data.level = o2Danger ? 2 : 1; // Đỏ nếu lỗi/thiếu O2, còn lại Vàng làm nóng
+  dangerStreak = o2Danger ? 2 : 0;
 } else {
-  data.level = 0; // XANH (GPIO 25)
+  bool rocHit = (data.dCo >= CO_ROC_LIMIT) || (data.dCh4 >= CH4_ROC_LIMIT);
+  bool isDanger = (o2Danger || data.co >= CO_DANGER_PPM || data.ch4 >= CH4_DANGER_PPM || rocHit);
+  if (isDanger) dangerStreak++; else dangerStreak = 0;
+  data.level = (dangerStreak >= 2 || rocHit || o2Fault) ? 2 : 0;
 }`,
         why: "4 CẢI TIẾN THUẬT TOÁN ĐỘC ĐÁO TRÊN ESP32 MẶT ĐẤT LÀ GÌ?",
         whyContent: "(1) Cảnh báo sớm tốc độ tăng đột ngột ΔC/Δt (ΔCO >= 15 ppm hoặc ΔCH4 >= 300 ppm) trước khi chạm ngưỡng tĩnh; (2) Chống nhiễu báo động giả (Debounce >= 2 gói liên tiếp); (3) Lưu log CSV giới hạn cứng 200KB trên LittleFS tự xoay vòng < 10ms không gây lag; (4) Phát Wi-Fi Web SCADA Offline có đồ thị Canvas 60 điểm.",
