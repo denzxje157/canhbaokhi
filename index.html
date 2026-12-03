@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#0284c7">
-  <title>Sơ Đồ & Mô Phỏng KHKT - Giám Sát Giếng Sâu (RS485 17m • TFT 2.4-inch • SCADA)</title>
+  <title>Sơ Đồ & Mô Phỏng KHKT - Giám Sát Không Gian Kín (RS485 17m • TFT 2.4-inch • SCADA)</title>
   <!-- Wokwi Elements Official Web Components -->
   <script src="wokwi-elements.bundle.js"></script>
   <!-- Font Awesome Icons -->
@@ -1549,7 +1549,7 @@
         <div class="brand-title">
           <i class="fa-solid fa-microchip"></i> <span class="hide-mobile">SƠ ĐỒ ĐI DÂY KỸ THUẬT</span><span class="show-mobile">SƠ ĐỒ ĐI DÂY</span>
         </div>
-        <div class="brand-sub">Giám Sát Giếng Sâu RS485 (17m) • O2 I2C (Median 0–30%) • MQ-7 &amp; MQ-9 • TFT 2.4-inch • SCADA</div>
+        <div class="brand-sub">Giám Sát Không Gian Kín RS485 (17m) • O2 I2C (Median 0–30%) • MQ-7 &amp; MQ-9 • TFT 2.4-inch • SCADA</div>
       </div>
     </div>
     
@@ -1631,12 +1631,12 @@
         
         <!-- PHẦN 1: CÂU CHUYỆN HAI NGƯỜI THÁM HIỂM -->
         <div class="guide-section">
-          <h3><i class="fa-solid fa-compass"></i> 1. CÂU CHUYỆN: "HAI NGƯỜI THÁM HIỂM GIẾNG SÂU"</h3>
+          <h3><i class="fa-solid fa-compass"></i> 1. CÂU CHUYỆN: "HAI NGƯỜI THÁM HIỂM KHÔNG GIAN KÍN SÂU"</h3>
           <p>Để hiểu toàn bộ dự án hoàn thiện thực tế, các em hãy tưởng tượng hệ thống gồm <b>2 người đồng đội</b> phối hợp qua cáp công nghiệp RS485 dài <b>17 mét</b>:</p>
           <div class="guide-step-grid">
             <div class="guide-step-card">
-              <h4><i class="fa-solid fa-robot" style="color: #16a34a;"></i> Khối Đầu Dò Dưới Giếng (ESP32)</h4>
-              <p style="font-size: 0.78rem; color: var(--text-muted);">Thả xuống đáy giếng sâu 17m. Mang 4 cảm biến: <b>O2 I2C (0x73)</b>, <b>MQ-7 (CO - D32)</b>, <b>MQ-9 (CH4 - D35)</b>, <b>DHT22 (D13)</b> để đo và lọc nhiễu tại chỗ.</p>
+              <h4><i class="fa-solid fa-robot" style="color: #16a34a;"></i> Khối Đầu Dò Dưới Không gian kín (ESP32)</h4>
+              <p style="font-size: 0.78rem; color: var(--text-muted);">Thả xuống đáy không gian kín sâu 17m. Mang 4 cảm biến: <b>O2 I2C (0x73)</b>, <b>MQ-7 (CO - D32)</b>, <b>MQ-9 (CH4 - D35)</b>, <b>DHT22 (D13)</b> để đo và lọc nhiễu tại chỗ.</p>
             </div>
             <div class="guide-step-card">
               <h4><i class="fa-solid fa-user-shield" style="color: #2563eb;"></i> Khối Cảnh Báo Mặt Đất (ESP32)</h4>
@@ -1644,7 +1644,7 @@
             </div>
             <div class="guide-step-card">
               <h4><i class="fa-solid fa-ethernet" style="color: #ea580c;"></i> Cáp RS485 dài 17 mét (9600 bps)</h4>
-              <p style="font-size: 0.78rem; color: var(--text-muted);">Dẫn cặp tín hiệu vi sai <b>A - B</b> chống nhiễu tuyệt đối qua thành giếng bê tông ẩm ướt, kèm nguồn <b>5.0V</b> ổn định từ mạch hạ áp <b>XL4015</b>.</p>
+              <p style="font-size: 0.78rem; color: var(--text-muted);">Dẫn cặp tín hiệu vi sai <b>A - B</b> chống nhiễu tuyệt đối qua thành không gian kín bê tông ẩm ướt, kèm nguồn <b>5.0V</b> ổn định từ mạch hạ áp <b>XL4015</b>.</p>
             </div>
           </div>
         </div>
@@ -1662,7 +1662,7 @@
 
         <!-- PHẦN 3: 4 CHIẾC MŨI NGỬI & CHÂN CẮM CHUẨN -->
         <div class="guide-section">
-          <h3><i class="fa-solid fa-lungs"></i> 3. SƠ ĐỒ CHÂN CẢM BIẾN DƯỚI GIẾNG</h3>
+          <h3><i class="fa-solid fa-lungs"></i> 3. SƠ ĐỒ CHÂN CẢM BIẾN DƯỚI KHÔNG GIAN KÍN</h3>
           <div class="guide-step-grid">
             <div class="guide-step-card">
               <h4 style="color: #0284c7;"><i class="fa-solid fa-lungs"></i> O2 I2C 0x73 (GPIO 21, 22)</h4>
@@ -1678,7 +1678,7 @@
             </div>
             <div class="guide-step-card">
               <h4 style="color: #9333ea;"><i class="fa-solid fa-temperature-half"></i> DHT22 (GPIO 13)</h4>
-              <p style="font-size: 0.78rem;">Chân DATA nối <b>GPIO 13</b> (có trở kéo lên 4.7k&Omega;), giám sát nhiệt độ &amp; độ ẩm lòng giếng.</p>
+              <p style="font-size: 0.78rem;">Chân DATA nối <b>GPIO 13</b> (có trở kéo lên 4.7k&Omega;), giám sát nhiệt độ &amp; độ ẩm lòng không gian kín.</p>
             </div>
           </div>
         </div>
@@ -1702,7 +1702,7 @@
           <ul style="margin-left: 20px; margin-top: 6px; font-size: 0.82rem;">
             <li><span style="color: #16a34a; font-weight: 700;">Cấp 0 - Đèn Xanh (GPIO 25):</span> O2 19.5–23.5%, CO &lt; 25 ppm, CH4 &lt; 500 ppm &rarr; An toàn.</li>
             <li><span style="color: #d97706; font-weight: 700;">Cấp 1 - Đèn Vàng (GPIO 26):</span> O2 &lt; 19.5%, CO &ge; 25 ppm, CH4 &ge; 500 ppm (hoặc nhấp nháy khi mất cáp RS485 &gt; 5 giây).</li>
-            <li><span style="color: #dc2626; font-weight: 700;">Cấp 2 - Đèn Đỏ (GPIO 27) + Còi Mới (GPIO 14):</span> O2 &lt; 18.0% hoặc &gt; 23.5%, CO &ge; 50 ppm, CH4 &ge; 1000 ppm (lặp &ge; 2 gói) HOẶC tăng đột ngột (&Delta;CO &ge; 15, &Delta;CH4 &ge; 300) &rarr; Còi kêu ngắt quãng 250ms, cấm tuyệt đối xuống giếng!</li>
+            <li><span style="color: #dc2626; font-weight: 700;">Cấp 2 - Đèn Đỏ (GPIO 27) + Còi Mới (GPIO 14):</span> O2 &lt; 18.0% hoặc &gt; 23.5%, CO &ge; 50 ppm, CH4 &ge; 1000 ppm (lặp &ge; 2 gói) HOẶC tăng đột ngột (&Delta;CO &ge; 15, &Delta;CH4 &ge; 300) &rarr; Còi kêu ngắt quãng 250ms, cấm tuyệt đối vào không gian kín!</li>
           </ul>
         </div>
 
@@ -1714,12 +1714,12 @@
   <div id="scada-modal" class="guide-modal-overlay">
     <div class="guide-modal-content" style="background: #0b1120; color: #f8fafc; border: 1.5px solid #38bdf8; max-width: 820px;">
       <div class="guide-modal-header" style="background: #0f172a; border-bottom: 1px solid #334155;">
-        <h2 style="color: #38bdf8;"><i class="fa-solid fa-chart-line"></i> SCADA GIÁM SÁT GIẾNG (IP: 192.168.4.1 - OFFLINE)</h2>
+        <h2 style="color: #38bdf8;"><i class="fa-solid fa-chart-line"></i> SCADA GIÁM SÁT KHÔNG GIAN KÍN (IP: 192.168.4.1 - OFFLINE)</h2>
         <button class="guide-modal-close" id="btn-close-scada" title="Đóng" style="color: #94a3b8;">&times;</button>
       </div>
       <div class="guide-modal-body" style="padding: 16px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
-          <span style="font-size: 0.78rem; color: #94a3b8;">AP Wi-Fi: <b>ESP32_GIAM_SAT_GIENG</b> &bull; Cập nhật mỗi 1.2s</span>
+          <span style="font-size: 0.78rem; color: #94a3b8;">AP Wi-Fi: <b>ESP32_KHONG_GIAN_KIN</b> &bull; Cập nhật mỗi 1.2s</span>
           <span id="scada-link-pill" style="font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; font-weight: 700; background: #064e3b; color: #6ee7b7;">RS485: ONLINE</span>
         </div>
         <div id="scada-banner" style="text-align: center; padding: 10px; border-radius: 8px; font-weight: 800; font-size: 0.95rem; margin-bottom: 12px; background: #15803d; color: #fff;">MOI TRUONG AN TOAN</div>
@@ -1996,8 +1996,8 @@
             <!-- CÁC CỔNG BÊN TRÁI: NHẬN PIN 12V & XUẤT NGUỒN CÁP CAT5E SANG TRÁI -->
             <div class="terminal-row"><span class="port-dot p-red" id="port-lm2596-in-pos"></span><span>IN+ (Nhận Nguồn Pin/Adapter)</span></div>
             <div class="terminal-row"><span class="port-dot p-green" id="port-lm2596-in-neg"></span><span>IN- (Nhận Mass Nguồn)</span></div>
-            <div class="terminal-row"><span class="port-dot p-red" id="port-lm2596-out-cat5-pos"></span><span>OUT+ (5.0V Xuất Xuống Giếng)</span></div>
-            <div class="terminal-row"><span class="port-dot p-green" id="port-lm2596-out-cat5-neg"></span><span>OUT- (Mass Xuất Xuống Giếng)</span></div>
+            <div class="terminal-row"><span class="port-dot p-red" id="port-lm2596-out-cat5-pos"></span><span>OUT+ (5.0V Xuất Xuống Không gian kín)</span></div>
+            <div class="terminal-row"><span class="port-dot p-green" id="port-lm2596-out-cat5-neg"></span><span>OUT- (Mass Xuất Xuống Không gian kín)</span></div>
             <!-- CÁC CỔNG BÊN PHẢI: XUẤT NGUỒN SANG ESP32 MASTER BÊN PHẢI -->
             <div class="terminal-row"><span>OUT+ (5.0V Cấp Khối cảnh báo)</span><span class="port-dot p-red" id="port-lm2596-out-esp-pos"></span></div>
             <div class="terminal-row"><span>OUT- (Mass Cấp Khối cảnh báo)</span><span class="port-dot p-green" id="port-lm2596-out-esp-neg"></span></div>
@@ -2062,7 +2062,7 @@
           <!-- MÔ PHỎNG GIAO DIỆN MÀN HÌNH TFT 320x240 THẬT -->
           <div id="tft-sim-screen" style="width: 264px; background: #000000; border: 3px solid #334155; border-radius: 6px; padding: 6px; font-family: monospace; color: #fff; margin: 4px auto; box-shadow: inset 0 0 12px rgba(0,0,0,0.8);">
             <div style="background: #103b5c; padding: 3px 6px; border-radius: 3px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
-              <span style="color: #22d3ee; font-weight: 800; font-size: 0.7rem;">GIAM SAT GIENG</span>
+              <span style="color: #22d3ee; font-weight: 800; font-size: 0.7rem;">KHONG GIAN KIN</span>
               <span id="tft-rs485" style="color: #4ade80; font-weight: 800; font-size: 0.56rem;">RS485: ONLINE</span>
             </div>
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 5px;">
@@ -2301,7 +2301,7 @@ float voltageToCO_ppm(float v) {
 }`,
         why: "TẠI SAO NỐI MQ-7 VÀO GPIO 32 VÀ LẤY TRUNG BÌNH 16 MẪU?",
         whyContent: "Trong quá trình thử nghiệm, module MQ-4 cũ bị đứt đường AO (luôn trả về 0V). Nhóm đã cô lập lỗi và thay bằng MQ-7 chuyên đo CO nối vào chân GPIO 32 (ADC1). Lấy trung bình 16 mẫu cách nhau 200µs và trừ điện áp nền 0.15V giúp số đo CO cực kỳ êm mượt, thử thực tế lên 3.05V (~347.6 ppm) rất ổn định.",
-        step1: "Cảm biến MQ-7 đo khí CO dưới giếng, gửi điện áp qua chân AO vào GPIO 32 (ADC1) của ESP32.",
+        step1: "Cảm biến MQ-7 đo khí CO trong không gian kín, gửi điện áp qua chân AO vào GPIO 32 (ADC1) của ESP32.",
         step2: "ESP32 tính trung bình 16 mẫu -> quy đổi sang ppm -> tính cả tốc độ tăng đột ngột (ΔCO) ở Master.",
         step3: "Khi CO >= 25 ppm bật Đèn Vàng (26); CO >= 50 ppm (lặp >= 2 gói) hoặc tăng vọt ΔCO >= 15 ppm/nhịp -> Đèn Đỏ (27) + Còi hú (14)!",
         studentTip: "Hãy trả lời trung thực BGK về quá trình gỡ lỗi MQ-4 hỏng AO và cách nhóm kiểm chứng bằng đồng hồ đo áp đạt 3.05V (~347.6 ppm) trên MQ-7.",
@@ -2332,18 +2332,18 @@ float voltageToCH4_ppm(float v) {
 // Điện áp đạt 3.30V (~2520 ppm), phản hồi tức thì!`,
         why: "TẠI SAO DÙNG MQ-9 Ở CHÂN GPIO 35 THAY CHO MQ-4?",
         whyContent: "Vì MQ-4 ban đầu chết chân AO, nhóm đã tận dụng đặc tính nhạy kép (đo tốt cả CO lẫn CH4/LPG) của module MQ-9 đang hoạt động rất ổn định để đảo vai trò sang đo khí cháy CH4 trên chân GPIO 35. Khi xì nhẹ khí bật lửa, MQ-9 vọt lên 3.30V (~2520 ppm) tức thì.",
-        step1: "Cảm biến MQ-9 phát hiện khí Metan/LPG bốc lên từ đáy giếng, xuất áp qua AO vào GPIO 35.",
+        step1: "Cảm biến MQ-9 phát hiện khí Metan/LPG bốc lên từ đáy không gian kín, xuất áp qua AO vào GPIO 35.",
         step2: "ESP32 lấy trung bình 16 mẫu ADC, quy đổi sang ppm và gửi qua RS485 mỗi 1.2 giây.",
         step3: "Trên mặt đất, nếu CH4 >= 500 ppm bật Đèn Vàng (26); CH4 >= 1000 ppm hoặc tăng đột ngột ΔCH4 >= 300 ppm/nhịp -> lập tức hú còi (14) + bật Đèn Đỏ (27)!",
         studentTip: "Giải thích với BGK: Đây là kỹ năng xử lý sự cố phần cứng thực tế — biết đo kiểm từng chân để xác định MQ-4 hỏng và tái cấu hình phần mềm/phần cứng với MQ-9.",
-        physicsTip: "💡 Khí CH4 tích tụ từ bùn hữu cơ thối rữa dưới giếng. Chỉ cần 1 tia lửa nhỏ cũng có thể gây nổ nếu nồng độ vượt ngưỡng cháy nổ!"
+        physicsTip: "💡 Khí CH4 tích tụ từ bùn hữu cơ thối rữa trong không gian kín. Chỉ cần 1 tia lửa nhỏ cũng có thể gây nổ nếu nồng độ vượt ngưỡng cháy nổ!"
       },
       {
         id: "dht22_sensor",
         name: "Cảm Biến Nhiệt Độ - Độ Ẩm",
         sub: "DHT22 (DATA -> GPIO 13 + Trở 4.7kΩ)",
         group: "KHỐI ĐẦU DÒ (KHÔNG GIAN KÍN)",
-        badge: "Giám sát vi khí hậu lòng giếng",
+        badge: "Giám sát vi khí hậu lòng không gian kín",
         repo: "adafruit/DHT-sensor-library",
         repoUrl: "https://github.com/adafruit/DHT-sensor-library",
         color: "#9333ea",
@@ -2366,17 +2366,17 @@ float hum = dht.readHumidity();
 if (isnan(temp)) temp = -99.0f;
 if (isnan(hum)) hum = -99.0f;`,
         why: "TẠI SAO NỐI DHT22 VÀO GPIO 13 VÀ CẦN TRỞ KÉO LÊN 4.7kΩ?",
-        whyContent: "Chân DATA của DHT22 giao tiếp chuẩn 1-Wire tốc độ cao. Điện trở kéo lên 4.7kΩ giúp sườn xung tín hiệu vuông vắn, không bị suy hao khi độ ẩm lòng giếng lên 80–99%. Nếu mất cảm biến, code gán giá trị dự phòng -99.0 để không làm treo vòng lặp.",
-        step1: "DHT22 đo nhiệt độ và độ ẩm thực tế dưới đáy giếng qua chân GPIO 13.",
+        whyContent: "Chân DATA của DHT22 giao tiếp chuẩn 1-Wire tốc độ cao. Điện trở kéo lên 4.7kΩ giúp sườn xung tín hiệu vuông vắn, không bị suy hao khi độ ẩm lòng không gian kín lên 80–99%. Nếu mất cảm biến, code gán giá trị dự phòng -99.0 để không làm treo vòng lặp.",
+        step1: "DHT22 đo nhiệt độ và độ ẩm thực tế dưới đáy không gian kín qua chân GPIO 13.",
         step2: "Đóng gói tham số temp và hum vào chung chuỗi JSON gửi lên mặt đất.",
         step3: "Hiển thị trực tiếp lên màn hình TFT 2.4-inch (T:..C H:..%), Web SCADA và lưu vào nhật ký CSV LittleFS.",
         studentTip: "Nêu rõ chân GPIO 13 (tránh đụng các chân SPI của TFT và chân RS485) kèm điện trở kéo 4.7kΩ chống nhiễu.",
-        physicsTip: "💡 Độ ẩm dưới giếng sâu thường rất cao (>80% RH), theo dõi nhiệt ẩm giúp đánh giá điều kiện làm việc cho người thợ."
+        physicsTip: "💡 Độ ẩm trong không gian kín sâu thường rất cao (>80% RH), theo dõi nhiệt ẩm giúp đánh giá điều kiện làm việc cho người thợ."
       },
       {
         id: "esp32_slave",
         name: "Vi Điều Khiển (Khối đầu dò)",
-        sub: "ESP32 WROOM-32U (Dưới Giếng • 1.2s/nhịp)",
+        sub: "ESP32 WROOM-32U (Dưới Không gian kín • 1.2s/nhịp)",
         group: "KHỐI ĐẦU DÒ (KHÔNG GIAN KÍN)",
         badge: "Thu thập, Lọc Median + EMA & Đóng gói JSON",
         repo: "Arduino Framework + Wire + DHT",
@@ -2401,8 +2401,8 @@ if (isnan(hum)) hum = -99.0f;`,
 // Bật WDT 8s + I2C Timeout 50ms & dùng snprintf chống phân mảnh RAM 24/7:
 // esp_task_wdt_init(8, true); Wire.setTimeOut(50);
 // snprintf(jsonBuf, sizeof(jsonBuf), "{\"o2\":%.1f,...}", ...);`,
-        why: "TẠI SAO ĐẶT 1 ESP32 DƯỚI GIẾNG MÀ KHÔNG KÉO DÂY CẢM BIẾN LÊN?",
-        whyContent: "Thành giếng bê tông/đất ẩm cản sóng Wi-Fi/Bluetooth hoàn toàn, còn nếu kéo dây Analog dài 17m từ cảm biến lên thẳng mặt đất thì sụt áp và nhiễu rất nặng. Đặt 1 ESP32 ngay đáy giếng giúp số hóa & lọc nhiễu ngay tại chỗ (Median Filter O2 + TB 16 mẫu MQ), rồi mới bắn gói JSON qua chuẩn RS485.",
+        why: "TẠI SAO ĐẶT 1 ESP32 DƯỚI KHÔNG GIAN KÍN MÀ KHÔNG KÉO DÂY CẢM BIẾN LÊN?",
+        whyContent: "Thành không gian kín bê tông/đất ẩm cản sóng Wi-Fi/Bluetooth hoàn toàn, còn nếu kéo dây Analog dài 17m từ cảm biến lên thẳng mặt đất thì sụt áp và nhiễu rất nặng. Đặt 1 ESP32 ngay đáy không gian kín giúp số hóa & lọc nhiễu ngay tại chỗ (Median Filter O2 + TB 16 mẫu MQ), rồi mới bắn gói JSON qua chuẩn RS485.",
         step1: "Đọc tuần tự O2 (Median 5 mẫu + EMA 60/40, dải 0–30%), MQ-7 (16 mẫu), MQ-9 (16 mẫu) và DHT22 mỗi 1.2 giây.",
         step2: "Kéo GPIO 4 (DE/RE) lên HIGH -> đẩy JSON qua Serial2 (GPIO 17) -> Serial2.flush() -> hạ LOW.",
         step3: "Cáp RS485 dài 17m truyền nguyên vẹn gói tin lên Khối cảnh báo trên mặt đất.",
@@ -2435,7 +2435,7 @@ Serial2.begin(9600, SERIAL_8N1, RS485_RX, RS485_TX);`,
         step2: "Chuyển thành sóng vi sai A - B truyền ổn định tốc độ 9600 bps qua 17 mét cáp.",
         step3: "Đầu bên trên giải mã lại chính xác từng ký tự không mất gói.",
         studentTip: "Lưu ý kỹ thuật: Hai dây A và B phải đấu thẳng A-A, B-B (không được đảo chéo) và nối chung Mass (GND) giữa hai khối.",
-        physicsTip: "💡 Chuẩn công nghiệp RS-485 hỗ trợ truyền xa lý thuyết tới 1.200 mét, dư sức hoạt động tin cậy ở cự ly 17m giếng sâu."
+        physicsTip: "💡 Chuẩn công nghiệp RS-485 hỗ trợ truyền xa lý thuyết tới 1.200 mét, dư sức hoạt động tin cậy ở cự ly 17m không gian kín."
       },
       {
         id: "cable_cat5e",
@@ -2449,19 +2449,19 @@ Serial2.begin(9600, SERIAL_8N1, RS485_RX, RS485_TX);`,
         icon: "fa-ethernet",
         pins: [
           { from: "Lõi A / Lõi B", to: "MAX485(S) A-B <-> MAX485(M) A-B", note: "Đấu thẳng không đảo chéo, tốc độ 9600 bps" },
-          { from: "Đường Nguồn (+5V)", to: "Từ XL4015 (5.0V)", note: "Cấp nguồn 5.0V ổn định xuống đáy giếng" },
+          { from: "Đường Nguồn (+5V)", to: "Từ XL4015 (5.0V)", note: "Cấp nguồn 5.0V ổn định xuống đáy không gian kín" },
           { from: "GND (Mass chung)", to: "Mass chung 2 khối", note: "Giữ mức điện thế tham chiếu 0V cho RS485" }
         ],
         codeSnippet: `// Cơ chế phát hiện đứt cáp RS485 trên Master:
 if (millis() - data.lastRxMs > 5000) {
   data.online = false; // Sau 5 giây không có gói hợp lệ -> OFFLINE
   // Đèn Vàng (GPIO 26) nhấp nháy 500ms, TFT & Web báo:
-  // "MAT TIN HIEU GIENG! KIEM TRA CAP RS485"
+  // "MAT KET NOI RS485! KIEM TRA CAP RS485"
 }`,
-        why: "ĐIỀU GÌ XẢY RA NẾU CÁP BỊ TUỘT HOẶC ĐỨT KHI ĐANG THẢ GIẾNG?",
-        whyContent: "Bo Khối cảnh báo trên mặt đất luôn đếm thời gian kể từ gói tin JSON hợp lệ gần nhất (lastRxMs). Nếu quá 5 giây mất liên lạc, hệ thống tự động chuyển trạng thái OFFLINE: nhấp nháy Đèn Vàng (GPIO 26), màn TFT và Web SCADA hiện cảnh báo 'MAT TIN HIEU GIENG!' để tuyệt đối không ai xuống giếng khi mất giám sát.",
+        why: "ĐIỀU GÌ XẢY RA NẾU CÁP BỊ TUỘT HOẶC ĐỨT KHI ĐANG THẢ KHÔNG GIAN KÍN?",
+        whyContent: "Bo Khối cảnh báo trên mặt đất luôn đếm thời gian kể từ gói tin JSON hợp lệ gần nhất (lastRxMs). Nếu quá 5 giây mất liên lạc, hệ thống tự động chuyển trạng thái OFFLINE: nhấp nháy Đèn Vàng (GPIO 26), màn TFT và Web SCADA hiện cảnh báo 'MAT KET NOI RS485!' để tuyệt đối không ai vào không gian kín khi mất giám sát.",
         step1: "Đưa nguồn 5.0V ổn định từ mạch XL4015 xuống nuôi ESP32 và 4 cảm biến dưới đáy.",
-        step2: "Dẫn cặp tín hiệu vi sai A-B tốc độ 9600 bps từ đáy giếng lên bờ.",
+        step2: "Dẫn cặp tín hiệu vi sai A-B tốc độ 9600 bps từ đáy không gian kín lên bờ.",
         step3: "Nếu mất tín hiệu > 5 giây, hệ thống lập tức phát cảnh báo OFFLINE trên mặt đất.",
         studentTip: "BGK rất hay hỏi câu tình huống an toàn: 'Nếu đứt dây hoặc chuột cắn cáp thì sao?' -> Hãy chỉ ngay vào cơ chế Timeout 5 giây trong code!",
         physicsTip: "💡 Nối chung Mass (GND) giúp loại bỏ lệch điện thế giữa 2 đầu cáp 17m, giữ tín hiệu RS485 luôn ổn định."
@@ -2471,7 +2471,7 @@ if (millis() - data.lastRxMs > 5000) {
         name: "Module MAX485 (Khối cảnh báo)",
         sub: "Chế độ Nhận Thường Trực (DE/RE = LOW)",
         group: "KHỐI CẢNH BÁO (BÊN NGOÀI KHÔNG GIAN KÍN)",
-        badge: "Đón gói tin JSON từ giếng sâu",
+        badge: "Đón gói tin JSON từ không gian kín",
         repo: "HardwareSerial UART2 (9600 bps)",
         repoUrl: "https://github.com",
         color: "#9333ea",
@@ -2487,11 +2487,11 @@ pinMode(RS485_DE_RE, OUTPUT);
 digitalWrite(RS485_DE_RE, LOW);
 Serial2.begin(9600, SERIAL_8N1, RS485_RX, RS485_TX);`,
         why: "TẠI SAO CHÂN GPIO 4 TRÊN KHỐI CẢNH BÁO LUÔN GIỮ MỨC LOW?",
-        whyContent: "Khối trên mặt đất đóng vai trò thu nhận dữ liệu liên tục từ giếng sâu. Giữ chân DE/RE ở mức LOW giúp MAX485 luôn mở cổng RO để nhận từng byte JSON không bỏ sót nhịp nào.",
+        whyContent: "Khối trên mặt đất đóng vai trò thu nhận dữ liệu liên tục từ không gian kín. Giữ chân DE/RE ở mức LOW giúp MAX485 luôn mở cổng RO để nhận từng byte JSON không bỏ sót nhịp nào.",
         step1: "Đón tín hiệu vi sai A - B từ cáp dài 17m.",
         step2: "Giải mã ngược lại thành chuỗi JSON chuẩn.",
         step3: "Đẩy vào GPIO 16 (RX2) của ESP32 mặt đất để phân tích đa tầng.",
-        studentTip: "Chỉ rõ sự khác biệt giữa 2 đầu: Đầu dưới giếng đảo chân GPIO 4 HIGH/LOW khi phát; đầu trên bờ giữ LOW để thu liên tục.",
+        studentTip: "Chỉ rõ sự khác biệt giữa 2 đầu: Đầu trong không gian kín đảo chân GPIO 4 HIGH/LOW khi phát; đầu trên bờ giữ LOW để thu liên tục.",
         physicsTip: "💡 Giao tiếp bán song công (Half-Duplex) RS485: một bên phát thì bên kia thu giúp đường truyền cực kỳ sạch sẽ."
       },
       {
@@ -2516,9 +2516,9 @@ Serial2.begin(9600, SERIAL_8N1, RS485_RX, RS485_TX);`,
         whyContent: "Trong nhật ký kỹ thuật thực tế, khi dùng USB máy tính nuôi đồng thời 2 cảm biến đốt nóng (MQ-7 & MQ-9), cảm biến O2, 2 ESP32 và màn hình TFT 2.4-inch, dòng tiêu thụ vượt quá giới hạn 500mA của cổng USB gây sập nguồn và lỗi PermissionError. Dùng Pin 18650/Adapter qua XL4015 giải quyết triệt để vấn đề này.",
         step1: "Cấp điện áp vào đầu IN+ / IN- của mạch hạ áp XL4015.",
         step2: "XL4015 hạ áp phẳng lì xuống 5.0V dòng cao.",
-        step3: "Cung cấp dòng khỏe cho cả khối mặt đất và khối dưới giếng 17m.",
+        step3: "Cung cấp dòng khỏe cho cả khối mặt đất và khối trong không gian kín 17m.",
         studentTip: "Đây là dẫn chứng debug thực tế cực tốt khi BGK hỏi về nguyên nhân chọn nguồn ngoài thay cho USB.",
-        physicsTip: "⚡ Pin Li-ion 18650 kèm mạch BMS giúp mang thiết bị đi đo giếng ngoài hiện trường hoàn toàn độc lập."
+        physicsTip: "⚡ Pin Li-ion 18650 kèm mạch BMS giúp mang thiết bị đi đo không gian kín ngoài hiện trường hoàn toàn độc lập."
       },
       {
         id: "lm2596",
@@ -2543,7 +2543,7 @@ Serial2.begin(9600, SERIAL_8N1, RS485_RX, RS485_TX);`,
         whyContent: "Mạch XL4015 chịu dòng tải lớn tới 5A (mạnh hơn nhiều so với mạch nhỏ hoặc cổng USB). Khi giữ điện áp phẳng ở đúng 5.0V, cảm biến O2 I2C (0x73) hoạt động chuẩn xác, cảm biến MQ đốt nóng ổn định và bộ chuyển đổi ADC không bị trôi giá trị tham chiếu.",
         step1: "Nhận nguồn vào từ khối Pin 18650 / Adapter.",
         step2: "Hạ áp xung hiệu suất cao xuống chuẩn 5.0V.",
-        step3: "Nuôi ổn định đồng thời cả Khối mặt đất và Khối dưới giếng.",
+        step3: "Nuôi ổn định đồng thời cả Khối mặt đất và Khối trong không gian kín.",
         studentTip: "Nhớ nhắc học sinh luôn kiểm tra VOM đúng 5.0V ở đầu ra XL4015 trước khi cắm vào bo ESP32!",
         physicsTip: "💡 Công nghệ Buck xung hiệu suất cao ít tỏa nhiệt, giữ dòng cấp phẳng mượt khi tải thay đổi."
       },
@@ -2580,7 +2580,7 @@ if (millis() < WARMUP_MS) {
         whyContent: "(1) Cảnh báo sớm tốc độ tăng đột ngột ΔC/Δt (ΔCO >= 15 ppm hoặc ΔCH4 >= 300 ppm) trước khi chạm ngưỡng tĩnh; (2) Chống nhiễu báo động giả (Debounce >= 2 gói liên tiếp); (3) Lưu log CSV giới hạn cứng 200KB trên LittleFS tự xoay vòng < 10ms không gây lag; (4) Phát Wi-Fi Web SCADA Offline có đồ thị Canvas 60 điểm.",
         step1: "Giải mã JSON từ Serial2 (GPIO 16), tính độ biến thiên dCo, dCh4 và phân cấp độ an toàn 0 / 1 / 2.",
         step2: "Cập nhật không nhấp nháy lên TFT 2.4-inch mỗi 500ms, điều khiển 3 đèn LED + còi mới, và ghi CSV mỗi 10s.",
-        step3: "Phát Access Point 'ESP32_GIAM_SAT_GIENG' (192.168.4.1) cho điện thoại xem đồ thị sóng & tải file CSV.",
+        step3: "Phát Access Point 'ESP32_KHONG_GIAN_KIN' (192.168.4.1) cho điện thoại xem đồ thị sóng & tải file CSV.",
         studentTip: "Chỉ rõ các con số thực tế cho BGK: 200KB CSV lưu ~4.000 dòng (> 11 giờ đo), tự xóa tái tạo header trong < 10ms không làm lag vòng lặp!",
         physicsTip: "💡 Giao tiếp SPI 27MHz đẩy hình ảnh lên TFT màu 320x240 siêu nhanh, kết hợp Canvas HTML5 giúp xem trực quan mà không cần 4G/Internet."
       },
@@ -2614,7 +2614,7 @@ void updateScreenValues() {
         whyContent: "OLED 0.96-inch quá nhỏ, khó nhìn ngoài trời và hay bị nháy khi gọi clearDisplay(). Màn TFT 2.4-inch 320x240 hiển thị rõ cả 3 thẻ O2/CO/CH4, thanh tiến trình đổi màu, nhiệt độ, độ ẩm, IP, dung lượng CSV và dải trạng thái lớn ở đáy. Nhờ chỉ vẽ khung tĩnh 1 lần lúc khởi động rồi ghi đè chữ kèm màu nền, màn hình cập nhật cực êm không hề nhấp nháy!",
         step1: "Khởi tạo khung giao diện tĩnh trong setup() bằng drawStaticLayout().",
         step2: "Mỗi 500ms hàm updateScreenValues() cập nhật chỉ số O2, CO, CH4 và thanh progress bar đổi màu Xanh/Vàng/Đỏ.",
-        step3: "Hiển thị thanh trạng thái lớn ở đáy màn hình để người đứng trên miệng giếng nhìn phát hiểu ngay.",
+        step3: "Hiển thị thanh trạng thái lớn ở đáy màn hình để người đứng trên cửa không gian kín nhìn phát hiểu ngay.",
         studentTip: "Bấm nút 'An Toàn / Cảnh Báo / Nguy Hiểm / Tăng Đột Ngột / Mất RS485' ở thanh dưới cùng để xem trực tiếp màn TFT trên sơ đồ đổi màu y hệt ngoài đời!",
         physicsTip: "💡 Giao tiếp SPI 27MHz nhanh gấp hàng chục lần I2C 400kHz, đủ sức vẽ đồ họa màu mượt mà trên 76.800 điểm ảnh (320x240)."
       },
@@ -2653,7 +2653,7 @@ void updateScreenValues() {
         whyContent: "Nhóm thay còi cũ chập chờn bằng còi mới ở GPIO 14 và sắp xếp lại 3 đèn giao thông ở các chân 25, 26, 27 để tránh xung đột SPI của TFT. Để không bị báo động giả khi cáp 17m nhiễu 1 nhịp tức thời, trạng thái nguy hiểm phải lặp >= 2 gói liên tiếp mới hú còi (trừ khi khí tăng đột ngột ΔC/Δt thì hú ngay lập tức!).",
         step1: "Nhận kết quả phân tích Cấp 0 / 1 / 2 hoặc trạng thái OFFLINE từ ESP32 Khối cảnh báo.",
         step2: "Cấp 0: Xanh (25); Cấp 1: Vàng (26); Mất cáp: Vàng nháy 500ms; Cấp 2: Đỏ (27) + Còi mới (14) kêu chu kỳ 250ms.",
-        step3: "Âm thanh ngắt quãng dồn dập giúp người trên bờ nhận biết nguy hiểm khẩn cấp, tuyệt đối không xuống giếng.",
+        step3: "Âm thanh ngắt quãng dồn dập giúp người trên bờ nhận biết nguy hiểm khẩn cấp, tuyệt đối không vào không gian kín.",
         studentTip: "Giải thích rõ: 3 mức đèn tuân theo Quy chuẩn kỹ thuật quốc gia QCVN 34:2018/BLĐTBXH về an toàn không gian hạn chế.",
         physicsTip: "💡 Âm thanh ngắt quãng chu kỳ 250ms gây chú ý thính giác mạnh hơn tiếng tít đều và tránh mỏi tai khi giám sát lâu."
       }
@@ -3027,7 +3027,7 @@ void updateScreenValues() {
             <h4><i class="fa-solid fa-arrows-split-up-and-left"></i> Bản Đồ Đấu Nối 3 Khối Chính</h4>
             
             <div style="margin-top: 8px; padding: 10px; background: rgba(2, 132, 199, 0.08); border-radius: 8px; border-left: 3px solid #0284c7; margin-bottom: 8px;">
-              <div style="font-weight: 700; color: #0284c7; font-size: 0.82rem;"><i class="fa-solid fa-dungeon"></i> 1. Khối Đầu Dò (Dưới Giếng):</div>
+              <div style="font-weight: 700; color: #0284c7; font-size: 0.82rem;"><i class="fa-solid fa-dungeon"></i> 1. Khối Đầu Dò (Dưới Không gian kín):</div>
               <div style="font-size: 0.74rem; color: var(--text); margin-top: 4px; line-height: 1.5;">
                 • <b>Oxy I2C (0x73):</b> SDA &rarr; 21, SCL &rarr; 22 (Median 5 mẫu + EMA 60/40, dải 0–30%)<br>
                 • <b>Khí Độc CO (MQ-7):</b> A0 &rarr; GPIO 32 (ADC1, TB 16 mẫu)<br>
@@ -3349,7 +3349,7 @@ void updateScreenValues() {
 
       if (stEl) {
         if (!simState.online) {
-          stEl.style.background = "#eab308"; stEl.style.color = "#000"; stEl.textContent = "MAT TIN HIEU GIENG!";
+          stEl.style.background = "#eab308"; stEl.style.color = "#000"; stEl.textContent = "MAT KET NOI RS485!";
         } else if (currentAlarmLevel === "roc") {
           stEl.style.background = "#dc2626"; stEl.style.color = "#fff"; stEl.textContent = "NGUY HIEM! TANG DOT NGOT";
         } else if (currentAlarmLevel === "dang") {
@@ -3395,13 +3395,13 @@ void updateScreenValues() {
       }
       if (sBan) {
         if (!simState.online) {
-          sBan.style.background = "#eab308"; sBan.style.color = "#000"; sBan.textContent = "MAT TIN HIEU GIENG! KIEM TRA CAP RS485";
+          sBan.style.background = "#eab308"; sBan.style.color = "#000"; sBan.textContent = "MAT KET NOI RS485! KIEM TRA CAP RS485";
         } else if (simState.o2Fault) {
           sBan.style.background = "#dc2626"; sBan.style.color = "#fff"; sBan.textContent = "LOI CAM BIEN O2! KIEM TRA DAY I2C!";
         } else if (currentAlarmLevel === "roc") {
           sBan.style.background = "#dc2626"; sBan.style.color = "#fff"; sBan.textContent = "NGUY HIEM! KHI TANG DOT NGOT!";
         } else if (currentAlarmLevel === "dang") {
-          sBan.style.background = "#dc2626"; sBan.style.color = "#fff"; sBan.textContent = "NGUY HIEM! KHONG XUONG GIENG!";
+          sBan.style.background = "#dc2626"; sBan.style.color = "#fff"; sBan.textContent = "NGUY HIEM! KHONG BUOC VAO!";
         } else if (currentAlarmLevel === "warn") {
           sBan.style.background = "#eab308"; sBan.style.color = "#000"; sBan.textContent = "CANH BAO: CHU Y THONG KHI";
         } else {
